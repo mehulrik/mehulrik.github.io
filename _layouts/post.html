@@ -1,0 +1,16 @@
+---
+layout: default
+---
+
+<article class="post-page">
+  <a class="back-link" href="{{ '/blogs/' | relative_url }}">Back to blogs</a>
+  <header class="post-header">
+    <p class="eyebrow">{{ page.category | default: 'Blog' }}</p>
+    <h1>{{ page.title }}</h1>
+    <p class="post-meta">{{ page.date | date: "%B %-d, %Y" }}{% if page.author %} by {{ page.author }}{% endif %}</p>
+  </header>
+
+  <div class="post-content">
+    {{ content }}
+  </div>
+</article>

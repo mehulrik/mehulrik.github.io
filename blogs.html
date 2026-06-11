@@ -1,0 +1,23 @@
+---
+layout: default
+title: Blogs
+permalink: /blogs/
+---
+
+<section class="page-hero compact">
+  <p class="eyebrow">Recent Blogs</p>
+  <h1>Articles, updates, and build notes.</h1>
+  <p>This is where new posts can be added as Markdown files in the `_posts` folder.</p>
+</section>
+
+<section class="content-section">
+  <div class="blog-list wide">
+    {% for post in site.posts %}
+    <article class="blog-card">
+      <p>{{ post.date | date: "%b %-d, %Y" }}</p>
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+      <span>{{ post.excerpt | strip_html | truncate: 180 }}</span>
+    </article>
+    {% endfor %}
+  </div>
+</section>

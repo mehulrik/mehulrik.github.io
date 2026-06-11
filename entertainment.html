@@ -1,0 +1,19 @@
+---
+layout: default
+title: Entertainment
+permalink: /entertainment/
+---
+
+<section class="page-hero compact">
+  <p class="eyebrow">Entertainment</p>
+  <h1>Small games with quick challenges.</h1>
+  <p>Arcade-style projects, experiments, and playful builds will appear here.</p>
+</section>
+
+<section class="content-section">
+  <div class="card-grid two-up">
+    {% for item in site.data.entertainment %}
+      {% include project-card.html item=item action='Play game' %}
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meteor Ambush</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell" aria-labelledby="gameTitle">
+      <header class="game-header">
+        <div>
+          <p class="eyebrow">Deep-space survival</p>
+          <h1 id="gameTitle">Meteor Ambush</h1>
+        </div>
+        <section class="scoreboard" aria-label="Scoreboard">
+          <div class="score-tile">
+            <span>Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="score-tile">
+            <span>Best</span>
+            <strong id="bestScore">0</strong>
+          </div>
+        </section>
+      </header>
+
+      <section class="stage-wrap" aria-label="Game area">
+        <canvas
+          id="gameCanvas"
+          width="900"
+          height="540"
+          aria-label="Meteor Ambush game panel"
+        ></canvas>
+
+        <div id="overlay" class="overlay">
+          <div class="overlay-card">
+            <p id="overlayKicker">Ready?</p>
+            <h2 id="overlayTitle">Survive the ambush</h2>
+            <p id="overlayText">Press Enter or Start to begin.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard" aria-label="Game controls">
+        <button id="startButton" type="button">Start</button>
+        <button id="pauseButton" type="button">Pause</button>
+        <button id="resetButton" type="button">Reset</button>
+      </section>
+
+      <p class="keys">
+        Move with <kbd>Left</kbd>/<kbd>A</kbd> and <kbd>Right</kbd>/<kbd>D</kbd>.
+        Fire laser with <kbd>X</kbd>. Start or pause with <kbd>Space</kbd>,
+        start with <kbd>Enter</kbd>, pause with <kbd>Esc</kbd>, reset with
+        <kbd>R</kbd>.
+      </p>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

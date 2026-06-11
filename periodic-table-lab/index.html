@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Periodic Table Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="lab-shell" aria-labelledby="appTitle">
+      <header class="lab-header">
+        <div>
+          <p class="eyebrow">Chemistry map</p>
+          <h1 id="appTitle">Periodic Table Lab</h1>
+        </div>
+        <div class="selected-tile" aria-live="polite">
+          <span id="selectedNumber">6</span>
+          <strong id="selectedSymbol">C</strong>
+          <em id="selectedName">Carbon</em>
+        </div>
+      </header>
+
+      <section class="toolbar" aria-label="Periodic table controls">
+        <label class="search-box">
+          <span>Search</span>
+          <input id="elementSearch" type="search" placeholder="Oxygen, Au, 8..." />
+        </label>
+
+        <div class="mode-strip" aria-label="Highlight mode">
+          <button class="mode-button active" type="button" data-mode="category">Family</button>
+          <button class="mode-button" type="button" data-mode="state">State</button>
+          <button class="mode-button" type="button" data-mode="shells">Shells</button>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <section class="table-panel" aria-label="Interactive periodic table">
+          <div id="periodicTable" class="periodic-table"></div>
+          <div id="legend" class="legend" aria-label="Legend"></div>
+        </section>
+
+        <aside class="detail-panel" aria-label="Selected element details">
+          <section class="element-card">
+            <div class="element-card-top">
+              <div class="big-symbol">
+                <span id="detailNumber">6</span>
+                <strong id="detailSymbol">C</strong>
+              </div>
+              <div>
+                <p id="detailCategory" class="detail-category">Nonmetal</p>
+                <h2 id="detailName">Carbon</h2>
+                <p id="detailSubtitle">Period 2, group 14</p>
+              </div>
+            </div>
+
+            <dl class="data-grid">
+              <div>
+                <dt>Atomic number</dt>
+                <dd id="atomicNumber">6 protons</dd>
+              </div>
+              <div>
+                <dt>Atomic mass</dt>
+                <dd id="atomicMass">12.011</dd>
+              </div>
+              <div>
+                <dt>At room temp</dt>
+                <dd id="elementState">Solid</dd>
+              </div>
+              <div>
+                <dt>Electron shells</dt>
+                <dd id="shellText">2, 4</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="atom-view" aria-label="Simple atom view">
+            <canvas id="atomCanvas" width="520" height="360"></canvas>
+          </section>
+
+          <section class="learning-panel" aria-live="polite">
+            <h2 id="learningTitle">Why carbon matters</h2>
+            <p id="learningText">
+              Carbon can bond in many shapes, so it is found in living things,
+              diamonds, graphite, fuels, and plastics.
+            </p>
+          </section>
+
+          <section class="quiz-panel">
+            <h2>Quick Check</h2>
+            <p id="quizQuestion">What number tells you how many protons carbon has?</p>
+            <div id="quizOptions" class="quiz-options"></div>
+            <p id="quizFeedback" class="quiz-feedback" aria-live="polite"></p>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+<article class="project-card {{ include.item.accent }}">
+  <div class="thumb-scene {{ include.item.accent }}" aria-hidden="true">
+    <span class="thumb-badge">
+      {% if include.action == 'Play game' %}Game{% else %}App{% endif %}
+    </span>
+    <span class="thumb-mark">
+      {% case include.item.icon %}
+      {% when 'flask' %}H
+      {% when 'atom' %}At
+      {% when 'apple' %}A
+      {% when 'meteor' %}M
+      {% else %}B
+      {% endcase %}
+    </span>
+    <span class="thumb-orbit one"></span>
+    <span class="thumb-orbit two"></span>
+    <span class="thumb-dot one"></span>
+    <span class="thumb-dot two"></span>
+  </div>
+  <div class="card-copy">
+    <p class="card-kicker">{{ include.item.subtitle }}</p>
+    <h3>{{ include.item.title }}</h3>
+    <p>{{ include.item.description }}</p>
+    <div class="card-footer">
+      <div class="card-meta">
+        <span>{{ include.item.tag }}</span>
+        <small>v1.0 - {{ include.item.date | date: "%b %-d, %Y" }}</small>
+      </div>
+      <a href="{{ include.item.url | relative_url }}" target="_blank" rel="noopener">{{ include.action | default: 'Open' }}</a>
+    </div>
+  </div>
+</article>

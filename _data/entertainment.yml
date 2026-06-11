@@ -1,0 +1,17 @@
+- title: Apple Catcher
+  subtitle: Arcade Game
+  description: Move fast, catch falling apples, and chase your best score in a cheerful reflex game.
+  url: /apple-catcher/
+  tag: Arcade
+  date: 2026-06-04
+  accent: apple
+  icon: apple
+
+- title: Meteor Ambush
+  subtitle: Space Survival
+  description: Dodge meteors, fire lasers, and survive longer in a fast space challenge.
+  url: /meteor-ambush/
+  tag: Action
+  date: 2026-06-04
+  accent: meteor
+  icon: meteor

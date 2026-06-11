@@ -1,0 +1,21 @@
+title: BrightBuild
+description: A friendly home for learning apps, mini games, and creator notes.
+email: mehul.rik@gmail.com
+baseurl: ""
+# If you publish as a project site, change baseurl to "/your-repository-name".
+url: "https://mehulrik.github.io"
+permalink: /blogs/:year/:month/:day/:title/
+markdown: kramdown
+future: true
+
+collections:
+  pages:
+    output: true
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: post
+      author: Mehul Das

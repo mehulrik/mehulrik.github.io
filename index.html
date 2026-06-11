@@ -1,0 +1,133 @@
+---
+layout: default
+title: Home
+permalink: /
+---
+
+<div class="home-dashboard">
+  <div class="home-main">
+    <section class="hero-card">
+      <div class="hero-copy">
+        <p class="eyebrow">Personal creator platform</p>
+        <h1>Hi, I'm Mehul!</h1>
+        <p class="hero-text">
+          Welcome to BrightBuild, my personal website. I love to build educational apps, fun games, and write
+          blogs about different topics. Explore, learn, play, and be inspired.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-button" href="{{ '/education/' | relative_url }}">Explore my work</a>
+          <a class="secondary-button" href="{{ '/about/' | relative_url }}">About me</a>
+        </div>
+      </div>
+
+      <div class="creator-hero-art" aria-hidden="true">
+        <div class="hero-spark atom-line"></div>
+        <div class="hero-spark game-line"></div>
+        <div class="creator-head"></div>
+        <div class="creator-body"></div>
+        <div class="laptop">
+          <span>&lt;/&gt;</span>
+        </div>
+        <div class="desk"></div>
+        <div class="pencil-cup"></div>
+        <div class="book-stack"></div>
+      </div>
+    </section>
+
+    <section class="content-section panel-section" aria-labelledby="educationTitle">
+      <div class="section-heading">
+        <div class="heading-with-icon">
+          <span class="section-icon education-icon" aria-hidden="true"></span>
+          <h2 id="educationTitle">Education</h2>
+        </div>
+        <a href="{{ '/education/' | relative_url }}">View all</a>
+      </div>
+
+      <div class="card-grid two-up">
+        {% for item in site.data.education limit:2 %}
+          {% include project-card.html item=item action='Launch app' %}
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="content-section panel-section" aria-labelledby="entertainmentTitle">
+      <div class="section-heading">
+        <div class="heading-with-icon">
+          <span class="section-icon entertainment-icon" aria-hidden="true"></span>
+          <h2 id="entertainmentTitle">Entertainment</h2>
+        </div>
+        <a href="{{ '/entertainment/' | relative_url }}">View all</a>
+      </div>
+
+      <div class="card-grid two-up">
+        {% for item in site.data.entertainment limit:2 %}
+          {% include project-card.html item=item action='Play game' %}
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="content-section panel-section" aria-labelledby="blogsTitle">
+      <div class="section-heading">
+        <div class="heading-with-icon">
+          <span class="section-icon blogs-icon" aria-hidden="true"></span>
+          <h2 id="blogsTitle">Recent Blogs</h2>
+        </div>
+        <a href="{{ '/blogs/' | relative_url }}">View all</a>
+      </div>
+
+      <div class="blog-list">
+        {% for post in site.posts limit:3 %}
+        <article class="blog-card">
+          <div class="blog-thumb blog-thumb-{{ forloop.index }}" aria-hidden="true"></div>
+          <div>
+            <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+            <span>{{ post.excerpt | strip_html | truncate: 98 }}</span>
+            <p>{{ post.date | date: "%b %-d, %Y" }} - 4 min read</p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+
+  <aside class="home-rail" aria-label="Featured content">
+    <section class="spotlight-panel" aria-labelledby="spotlightTitle">
+      <div class="rail-heading">
+        <span class="rail-icon star-icon" aria-hidden="true"></span>
+        <h2 id="spotlightTitle">{{ site.data.spotlight.tag }}</h2>
+      </div>
+      <div class="spotlight-visual atom-visual" aria-hidden="true">
+        <span class="nucleus"></span>
+        <span class="orbit orbit-a"></span>
+        <span class="orbit orbit-b"></span>
+        <span class="orbit orbit-c"></span>
+      </div>
+      <p class="card-kicker">{{ site.data.spotlight.type }}</p>
+      <h3>{{ site.data.spotlight.title }}</h3>
+      <p>{{ site.data.spotlight.description }}</p>
+      <a href="{{ site.data.spotlight.url | relative_url }}" target="_blank" rel="noopener">{{ site.data.spotlight.cta }}</a>
+      <div class="rail-dots" aria-hidden="true">
+        <span class="active"></span><span></span><span></span><span></span>
+      </div>
+    </section>
+
+    <section class="quote-strip" aria-labelledby="quoteTitle">
+      <div class="rail-heading">
+        <span class="rail-icon quote-icon" aria-hidden="true"></span>
+        <h2 id="quoteTitle">Weekly Quote</h2>
+      </div>
+
+      <div class="quote-rotator" data-weekly-quotes>
+        {% for quote in site.data.quotes %}
+        <blockquote class="weekly-quote-card" data-quote-card>
+          <p>"{{ quote.text }}"</p>
+          <cite>- {{ quote.author }}</cite>
+        </blockquote>
+        {% endfor %}
+      </div>
+      <div class="quote-portrait" aria-hidden="true">
+        <span></span>
+      </div>
+    </section>
+  </aside>
+</div>

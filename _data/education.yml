@@ -1,0 +1,18 @@
+- title: Periodic Table
+  subtitle: Chemistry Map
+  description: Explore elements, families, states, shells, and quick facts in an interactive periodic table.
+  url: /periodic-table-lab/
+  tag: Chemistry
+  date: 2026-06-04
+  accent: science
+  icon: flask
+
+- title: Atoms
+  subtitle: Matter Lab
+  description: Build atoms, adjust particles, and see how protons, neutrons, and electrons change an element.
+  url: /atom-explorer/
+  tag: Physics
+  date: 2026-06-04
+  accent: atom
+  icon: atom
+

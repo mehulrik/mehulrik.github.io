@@ -1,0 +1,19 @@
+---
+layout: default
+title: Education
+permalink: /education/
+---
+
+<section class="page-hero compact">
+  <p class="eyebrow">Education</p>
+  <h1>Apps for learning by exploring.</h1>
+  <p>New science, study, and curiosity apps can be added here over time.</p>
+</section>
+
+<section class="content-section">
+  <div class="card-grid two-up">
+    {% for item in site.data.education %}
+      {% include project-card.html item=item action='Launch app' %}
+    {% endfor %}
+  </div>
+</section>

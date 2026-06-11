@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atom Explorer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-labelledby="appTitle">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Matter lab</p>
+          <h1 id="appTitle">Atom Explorer</h1>
+        </div>
+        <div class="atom-badge" aria-live="polite">
+          <span id="elementSymbol">C</span>
+          <strong id="elementName">Carbon</strong>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <section class="visual-panel" aria-label="Atom model">
+          <canvas
+            id="atomCanvas"
+            width="900"
+            height="720"
+            aria-label="Animated atom model"
+          ></canvas>
+          <div class="model-readout" aria-live="polite">
+            <span id="chargeReadout">Neutral atom</span>
+            <span id="massReadout">Mass number: 12</span>
+          </div>
+        </section>
+
+        <aside class="control-panel" aria-label="Atom controls">
+          <section class="preset-strip" aria-label="Element presets">
+            <button class="preset-button" type="button" data-element="hydrogen">
+              H
+            </button>
+            <button class="preset-button" type="button" data-element="helium">
+              He
+            </button>
+            <button class="preset-button" type="button" data-element="carbon">
+              C
+            </button>
+            <button class="preset-button" type="button" data-element="oxygen">
+              O
+            </button>
+            <button class="preset-button" type="button" data-element="neon">
+              Ne
+            </button>
+          </section>
+
+          <section class="particle-grid">
+            <article class="particle-card proton">
+              <div>
+                <p>Protons</p>
+                <strong id="protonCount">6</strong>
+              </div>
+              <div class="stepper">
+                <button type="button" data-action="protons-down" aria-label="Remove proton">
+                  -
+                </button>
+                <button type="button" data-action="protons-up" aria-label="Add proton">
+                  +
+                </button>
+              </div>
+            </article>
+
+            <article class="particle-card neutron">
+              <div>
+                <p>Neutrons</p>
+                <strong id="neutronCount">6</strong>
+              </div>
+              <div class="stepper">
+                <button type="button" data-action="neutrons-down" aria-label="Remove neutron">
+                  -
+                </button>
+                <button type="button" data-action="neutrons-up" aria-label="Add neutron">
+                  +
+                </button>
+              </div>
+            </article>
+
+            <article class="particle-card electron">
+              <div>
+                <p>Electrons</p>
+                <strong id="electronCount">6</strong>
+              </div>
+              <div class="stepper">
+                <button type="button" data-action="electrons-down" aria-label="Remove electron">
+                  -
+                </button>
+                <button type="button" data-action="electrons-up" aria-label="Add electron">
+                  +
+                </button>
+              </div>
+            </article>
+          </section>
+
+          <section class="fact-panel" aria-live="polite">
+            <h2 id="factTitle">What protons decide</h2>
+            <p id="factText">
+              The number of protons is the atom's atomic number. Change the
+              protons and you change the element.
+            </p>
+          </section>
+
+          <section class="quiz-panel" aria-labelledby="quizTitle">
+            <h2 id="quizTitle">Quick Check</h2>
+            <p id="quizQuestion">Which particle decides the element?</p>
+            <div class="quiz-options">
+              <button type="button" data-answer="protons">Protons</button>
+              <button type="button" data-answer="neutrons">Neutrons</button>
+              <button type="button" data-answer="electrons">Electrons</button>
+            </div>
+            <p id="quizFeedback" class="quiz-feedback" aria-live="polite"></p>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
