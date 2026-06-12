@@ -369,6 +369,10 @@ h3 {
   background: var(--coral);
 }
 
+.pixel .card-icon {
+  background: #1478d4;
+}
+
 .card-copy p:not(.card-kicker) {
   margin: 9px 0 0;
   color: var(--muted);
@@ -1075,6 +1079,29 @@ main {
   box-shadow: -22px -18px 0 4px rgba(248, 117, 91, 0.8);
 }
 
+.thumb-scene.pixel {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+    linear-gradient(180deg, #86ddff 0 48%, #6ac35a 49% 100%);
+  background-size: 18px 18px, 18px 18px, auto;
+}
+
+.thumb-scene.pixel::before {
+  content: "";
+  position: absolute;
+  left: 24px;
+  bottom: 22px;
+  width: 28px;
+  height: 46px;
+  background:
+    linear-gradient(#1b2437 0 8px, #f0b17d 8px 21px, #2f80ed 21px 36px, #263a70 36px 100%);
+  box-shadow:
+    74px 10px 0 -4px #8a5a2f,
+    128px -42px 0 -2px #ffd166,
+    108px 10px 0 -4px #2f9f5b;
+}
+
 .thumb-badge {
   position: absolute;
   top: 8px;
@@ -1128,7 +1155,8 @@ main {
 
 .science .thumb-orbit,
 .apple .thumb-orbit,
-.meteor .thumb-orbit {
+.meteor .thumb-orbit,
+.pixel .thumb-orbit {
   display: none;
 }
 
@@ -1153,7 +1181,8 @@ main {
 
 .science .thumb-dot,
 .apple .thumb-dot,
-.meteor .thumb-dot {
+.meteor .thumb-dot,
+.pixel .thumb-dot {
   display: none;
 }
 
@@ -1195,7 +1224,8 @@ main {
 }
 
 .apple .card-meta span,
-.meteor .card-meta span {
+.meteor .card-meta span,
+.pixel .card-meta span {
   background: #ffedc7;
   color: #9a5216;
 }

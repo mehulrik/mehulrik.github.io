@@ -15,3 +15,12 @@
   date: 2026-06-04
   accent: meteor
   icon: meteor
+
+- title: Pixel Quest
+  subtitle: Pixel Platformer
+  description: Run, jump, stomp enemies, collect powerups, and face a spiked turtle boss.
+  url: /pixel-quest/
+  tag: Platformer
+  date: 2026-06-12
+  accent: pixel
+  icon: pixel
