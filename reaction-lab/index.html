@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reaction Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="lab-shell" aria-labelledby="appTitle">
+      <header class="lab-header">
+        <div>
+          <p class="eyebrow">Chemistry playground</p>
+          <h1 id="appTitle">Reaction Lab</h1>
+          <p class="subtitle">Balance equations, count atoms, and watch matter rearrange.</p>
+        </div>
+        <p id="score" class="score" aria-live="polite">0 reactions solved</p>
+      </header>
+
+      <section class="reaction-controls" aria-label="Reaction controls">
+      <form id="customEquationForm" class="reaction-picker" novalidate>
+        <label for="customEquation">
+          <span>Choose a lesson or type your own equation</span>
+          <div class="reaction-fields">
+            <input id="customEquation" list="reactionSuggestions" type="text" autocomplete="off" placeholder="Start typing a lesson or an equation, e.g. Ca(OH)2 + HCl → CaCl2 + H2O" />
+            <datalist id="reactionSuggestions"></datalist>
+          </div>
+        </label>
+        <div class="entry-actions">
+          <button id="loadQuestionButton" type="submit" disabled>Load question</button>
+          <button id="predictButton" type="button" class="secondary" disabled>Predict products</button>
+        </div>
+        <p id="customError" class="custom-error" aria-live="polite"></p>
+      </form>
+      <div class="study-actions" aria-label="Learning helpers">
+        <button id="resetButton" type="button" class="secondary">Reset</button>
+        <button id="hintButton" type="button" class="secondary">Hint</button>
+        <button id="solveButton" type="button" class="helper-button">Need solution?</button>
+      </div>
+      </section>
+
+      <section class="workspace">
+        <section class="equation-panel" aria-labelledby="equationHeading">
+          <div class="panel-title">
+            <p class="eyebrow">Your equation</p>
+            <h2 id="equationHeading">Balance with coefficients</h2>
+          </div>
+          <div id="equation" class="equation" aria-label="Editable chemical equation"></div>
+          <p class="rule"><strong>Rule:</strong> change the number in front of a formula, never the tiny subscript inside it.</p>
+          <p id="feedback" class="feedback" aria-live="polite">Make both atom columns match.</p>
+          <p id="hintText" class="hint-text" aria-live="polite">Try the reaction, then ask for a hint if you get stuck.</p>
+        </section>
+
+        <section class="visual-panel" aria-labelledby="visualHeading">
+          <div class="panel-title">
+            <p class="eyebrow">Atom view</p>
+            <h2 id="visualHeading">Matter is conserved</h2>
+          </div>
+          <div id="moleculeStage" class="molecule-stage" aria-label="Animated molecule view"></div>
+          <p id="visualCaption" class="visual-caption">Atoms do not disappear; they are rearranged into new molecules.</p>
+        </section>
+      </section>
+
+      <section class="bottom-grid">
+        <section class="count-panel" aria-labelledby="countHeading">
+          <div class="panel-title">
+            <p class="eyebrow">Live check</p>
+            <h2 id="countHeading">Atom inventory</h2>
+          </div>
+          <div id="atomCounts" class="atom-counts"></div>
+        </section>
+
+        <aside class="coach-panel" aria-labelledby="coachHeading">
+          <p class="eyebrow">Lab coach</p>
+          <h2 id="coachHeading">A reliable method</h2>
+          <ol>
+            <li>Count each element on both sides.</li>
+            <li>Balance one element at a time.</li>
+            <li>Use the smallest whole numbers.</li>
+            <li>Check every atom one final time.</li>
+          </ol>
+        </aside>
+      </section>
+
+      <section class="story-panel" aria-labelledby="storyHeading">
+        <div class="panel-title">
+          <div>
+            <p class="eyebrow">Reaction story</p>
+            <h2 id="storyHeading">What this equation is saying</h2>
+          </div>
+          <span id="reactionType" class="reaction-type">Combination</span>
+        </div>
+        <p id="reactionMeaning" class="reaction-meaning"></p>
+        <div class="story-grid">
+          <section>
+            <h3>Compounds involved</h3>
+            <ul id="compoundList" class="compound-list"></ul>
+          </section>
+          <section>
+            <h3>Typical conditions</h3>
+            <p id="reactionConditions"></p>
+          </section>
+          <section class="fact-card">
+            <h3>Remember this</h3>
+            <p id="reactionFact"></p>
+          </section>
+        </div>
+        <div class="research-actions">
+          <p id="researchStatus" aria-live="polite"></p>
+          <a id="externalResearch" target="_blank" rel="noopener">Search this equation on Google</a>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

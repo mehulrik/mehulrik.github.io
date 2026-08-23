@@ -1,0 +1,108 @@
+:root {
+  --ink: #17242b;
+  --muted: #5d6a70;
+  --line: #cfdcda;
+  --panel: rgba(255, 255, 255, 0.92);
+  --teal: #216b72;
+  --teal-dark: #174d53;
+  --coral: #d95c4f;
+  --gold: #e5af37;
+  --good: #176650;
+  --shadow: rgba(23, 36, 43, 0.13);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body {
+  min-height: 100vh; margin: 0; color: var(--ink);
+  background: linear-gradient(135deg, rgba(47,155,131,.14), transparent 45%), linear-gradient(310deg, rgba(228,111,85,.14), transparent 42%), #f2f6f5;
+}
+button, select { font: inherit; }
+button { cursor: pointer; }
+.lab-shell { width: min(1160px, calc(100vw - 28px)); margin: 24px auto 36px; }
+.lab-header, .controls, .panel-title { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.lab-header { align-items: end; margin-bottom: 20px; }
+.eyebrow { margin: 0 0 4px; color: var(--teal-dark); font-size: .76rem; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; }
+h1 { margin: 0; font-size: clamp(2.5rem, 7vw, 5rem); line-height: .92; }
+h2 { margin: 0; font-size: 1.28rem; }
+.subtitle, .rule, .visual-caption, .coach-panel li { color: var(--muted); line-height: 1.45; }
+.subtitle { margin: 10px 0 0; font-weight: 650; }
+.score { margin: 0; padding: 12px 15px; border: 2px solid var(--line); border-radius: 10px; background: #fff; font-weight: 900; white-space: nowrap; }
+.reaction-controls { display: grid; gap: 10px; margin-bottom: 16px; padding: 12px; border: 2px solid var(--line); border-radius: 14px; background: var(--panel); box-shadow: 0 9px 22px var(--shadow); }
+select { min-height: 42px; padding: 8px 10px; border: 2px solid var(--line); border-radius: 7px; color: var(--ink); background: #fff; font-weight: 750; }
+button { min-height: 42px; padding: 8px 13px; border: 0; border-radius: 7px; color: #fff; background: var(--teal); font-weight: 850; }
+button:hover, button:focus-visible { background: var(--teal-dark); }
+button.secondary { color: var(--teal-dark); background: #e8f1f0; }
+button.secondary:hover, button.secondary:focus-visible { color: #fff; background: var(--teal); }
+button:disabled { cursor: not-allowed; opacity: .45; }
+button:disabled:hover, button:disabled:focus-visible { color: inherit; background: inherit; }
+.helper-button { color: #fff; background: #8b5c9e; }
+.helper-button:hover, .helper-button:focus-visible { background: #6f457f; }
+.reaction-picker { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+.reaction-picker label { display: grid; gap: 5px; color: var(--muted); font-size: .75rem; font-weight: 900; letter-spacing: .05em; text-transform: uppercase; }
+.reaction-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.reaction-picker input { width: 100%; min-height: 42px; padding: 8px 10px; border: 2px solid var(--line); border-radius: 7px; color: var(--ink); background: #fff; font-weight: 700; }
+.entry-actions, .study-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.entry-actions { justify-content: end; }
+.study-actions { justify-content: end; padding-top: 10px; border-top: 1px solid var(--line); }
+.custom-error { grid-column: 1 / -1; min-height: 1.1em; margin: -2px 0 0; color: #a23c31; font-size: .86rem; font-weight: 750; }
+.workspace, .bottom-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: 16px; }
+.bottom-grid { margin-top: 16px; grid-template-columns: 1.1fr .9fr; }
+.equation-panel, .visual-panel, .count-panel, .coach-panel { padding: 18px; border: 2px solid var(--line); border-radius: 10px; background: var(--panel); box-shadow: 0 10px 26px var(--shadow); }
+.equation { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; min-height: 132px; margin-top: 14px; }
+.term { display: inline-flex; align-items: center; gap: 5px; }
+.coefficient { width: 50px; min-height: 50px; padding: 3px; border: 2px solid var(--teal); border-radius: 8px; color: var(--teal-dark); background: #f5fbfa; font-size: 1.2rem; font-weight: 900; text-align: center; }
+.formula { color: var(--ink); font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 900; white-space: nowrap; }
+.formula sub { font-size: .58em; }
+.operator { color: var(--coral); font-size: 1.7rem; font-weight: 900; }
+.rule { margin: 8px 0 0; font-size: .92rem; }
+.feedback { min-height: 28px; margin: 12px 0 0; color: var(--teal-dark); font-weight: 850; }
+.feedback.solved { color: var(--good); }
+.molecule-stage { display: grid; grid-template-columns: 1fr 48px 1fr; align-items: center; min-height: 235px; margin-top: 12px; overflow: hidden; border-radius: 20px; background: radial-gradient(circle at 50% 48%, rgba(255,255,255,.92) 0 16%, rgba(208,241,235,.7) 52%, rgba(153,205,198,.52) 100%); perspective: 700px; }
+.molecule-stage::before { content: ""; position: absolute; width: 360px; height: 360px; border: 1px solid rgba(33,107,114,.16); border-radius: 50%; transform: translate(-20%, -16%); }
+.molecule-group { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 16px; transform-style: preserve-3d; }
+.molecule { display: flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; padding: 5px 7px; border: 2px solid rgba(23,36,43,.18); border-radius: 999px; color: #fff; background: var(--teal); box-shadow: 0 5px 10px rgba(23,36,43,.12); font-size: .83rem; font-weight: 900; animation: float 3s ease-in-out var(--delay, 0s) infinite; }
+.molecule.model { width: 106px; height: 88px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; transform-style: preserve-3d; animation: spin-molecule 7s ease-in-out var(--delay, 0s) infinite alternate; }
+.molecule.model svg { width: 100%; height: 100%; overflow: visible; }
+.molecule.model .bond { stroke: rgba(36,56,62,.76); stroke-linecap: round; stroke-width: 4; }
+.molecule.model .bond.ionic { stroke-dasharray: 5 5; stroke-width: 3; }
+.molecule.model .atom-node { filter: drop-shadow(0 5px 4px rgba(23,36,43,.23)); }
+.molecule.model text { fill: #fff; font: 900 11px "Segoe UI", Arial, sans-serif; text-anchor: middle; pointer-events: none; text-shadow: 0 1px 1px rgba(0,0,0,.35); }
+.molecule.formula-only { min-width: 68px; min-height: 52px; padding: 8px 11px; background: #55656b; }
+.molecule-stage.balanced .molecule.model { animation: celebrate .72s ease-in-out var(--delay, 0s) 2; }
+.molecule-stage { position: relative; }
+.molecule:nth-child(2n) { background: var(--coral); animation-delay: -.8s; }
+.molecule:nth-child(3n) { background: #7d66a7; animation-delay: -1.5s; }
+.molecule.model:nth-child(n) { background: transparent; }
+.stage-arrow { color: var(--gold); font-size: 2.2rem; font-weight: 900; text-align: center; }
+.visual-caption { margin: 10px 0 0; font-size: .9rem; }
+.atom-counts { display: grid; gap: 8px; margin-top: 14px; }
+.count-row { display: grid; grid-template-columns: 50px 1fr 48px 1fr; gap: 8px; align-items: center; padding: 9px; border: 1px solid var(--line); border-radius: 8px; background: #f8fbfb; font-weight: 800; }
+.element-chip { display: grid; place-items: center; min-height: 32px; border-radius: 6px; color: #fff; background: var(--teal); font-weight: 900; }
+.count-label { color: var(--muted); font-size: .78rem; text-transform: uppercase; }
+.count-number { text-align: right; font-size: 1.14rem; }
+.count-row.match { border-color: #76bca7; background: #effaf6; }
+.count-row.match .element-chip { background: var(--good); }
+.coach-panel ol { margin: 12px 0; padding-left: 21px; }
+.coach-panel li + li { margin-top: 6px; }
+.hint-text { min-height: 50px; margin: 12px 0 0; padding: 10px; border-left: 4px solid var(--gold); border-radius: 4px; background: #fff9e9; color: #56431b; font-weight: 700; line-height: 1.4; }
+.story-panel { margin-top: 16px; padding: 18px; border: 2px solid var(--line); border-radius: 10px; background: var(--panel); box-shadow: 0 10px 26px var(--shadow); }
+.reaction-type { padding: 7px 10px; border-radius: 999px; color: var(--teal-dark); background: #dcefed; font-size: .82rem; font-weight: 900; }
+.reaction-meaning { max-width: 76ch; margin: 12px 0 16px; color: var(--muted); font-size: 1.04rem; font-weight: 650; line-height: 1.5; }
+.story-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 12px; }
+.story-grid section { min-height: 140px; padding: 13px; border: 1px solid var(--line); border-radius: 8px; background: #f8fbfb; }
+.story-grid h3 { margin: 0 0 8px; font-size: .94rem; }
+.story-grid p { margin: 0; color: var(--muted); line-height: 1.45; }
+.compound-list { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.compound-list li { display: grid; grid-template-columns: auto 1fr; gap: 7px; align-items: baseline; color: var(--muted); font-size: .88rem; line-height: 1.35; }
+.compound-list strong { color: var(--ink); }
+.fact-card { border-color: #ead38d !important; background: #fff9e9 !important; }
+.research-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.research-actions p { margin: 0; color: var(--muted); font-size: .85rem; font-weight: 700; }
+.research-actions a { padding: 9px 11px; border-radius: 7px; color: #fff; background: var(--teal); font-size: .88rem; font-weight: 850; text-decoration: none; white-space: nowrap; }
+.research-actions a:hover, .research-actions a:focus-visible { background: var(--teal-dark); }
+@media (max-width: 920px) { .story-grid { grid-template-columns: 1fr; } .research-actions { align-items: stretch; flex-direction: column; } .research-actions a { text-align: center; } }
+@keyframes float { 50% { transform: translateY(-6px) rotate(2deg); } }
+@keyframes spin-molecule { 0% { transform: translateY(3px) rotateX(0deg) rotateY(-12deg) rotateZ(-2deg); } 100% { transform: translateY(-9px) rotateX(13deg) rotateY(14deg) rotateZ(3deg); } }
+@keyframes celebrate { 50% { transform: translateY(-10px) scale(1.07); filter: saturate(1.3); } }
+@media (max-width: 760px) { .lab-shell { width: min(100vw - 16px, 1160px); margin-top: 12px; } .lab-header { align-items: stretch; flex-direction: column; } .reaction-picker, .reaction-fields { grid-template-columns: 1fr; } .entry-actions, .study-actions { justify-content: stretch; } .entry-actions button, .study-actions button { flex: 1; } .workspace, .bottom-grid { grid-template-columns: 1fr; } .molecule-stage { grid-template-columns: 1fr; } .stage-arrow { transform: rotate(90deg); } }
